@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SaruFin.Api/SaruFin.Api.csproj" />
+    <Project Path="src/SaruFin.Application/SaruFin.Application.csproj" />
+    <Project Path="src/SaruFin.Domain/SaruFin.Domain.csproj" />
+    <Project Path="src/SaruFin.Infrastructure/SaruFin.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SaruFin.Domain.Tests/SaruFin.Domain.Tests.csproj" />
+  </Folder>
+</Solution>
