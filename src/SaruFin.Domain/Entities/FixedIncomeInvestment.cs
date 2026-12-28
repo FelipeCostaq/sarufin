@@ -14,12 +14,14 @@ public class FixedIncomeInvestment : Entity
     public DateOnly StartDate { get; private set; }
     public DateOnly MaturityDate { get; private set; }
     public DateOnly? RedeemedAt { get; private set; }
+    public FixedIncomeKind Kind { get; private set; }
 
     private FixedIncomeInvestment() { }
 
     internal FixedIncomeInvestment(FixedIncomeProduct product, Money amount, DateOnly today)
     {
         ProductId = product.Id;
+        Kind = product.Kind;
         Amount = amount;
         RateType = product.RateType;
         Rate = product.Rate;
