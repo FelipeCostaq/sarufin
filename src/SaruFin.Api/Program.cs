@@ -1,8 +1,11 @@
 using Microsoft.EntityFrameworkCore;
 using SaruFin.Infrastructure;
+using SaruFin.Infrastructure.Identity;
 using SaruFin.Infrastructure.Persistence;
+using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddOpenApi();
 
 // Add services to the container.
 
@@ -11,6 +14,8 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 builder.Services.AddInfrastructure("Data Source=sarufin.db");
+
+builder.Services.AddIdentityApiEndpoints<ApplicationUser>(o => o.User.RequireUniqueEmail = true).AddEntityFrameworkStores<AppDbContext>();
 
 var app = builder.Build();
 
@@ -26,9 +31,12 @@ using (var scope = app.Services.CreateScope())
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.MapScalarApiReference();
 }
 
 app.UseHttpsRedirection();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 
