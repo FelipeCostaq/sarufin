@@ -1,8 +1,11 @@
 using Microsoft.EntityFrameworkCore;
+using SaruFin.Application.Services;
 using SaruFin.Infrastructure;
 using SaruFin.Infrastructure.Identity;
 using SaruFin.Infrastructure.Persistence;
 using Scalar.AspNetCore;
+
+DotNetEnv.Env.TraversePath().Load();
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
@@ -13,7 +16,10 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-builder.Services.AddInfrastructure("Data Source=sarufin.db");
+builder.Services.AddInfrastructure("Data Source=sarufin.db", builder.Configuration);
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddScoped<WalletService>();
+builder.Services.AddScoped<FixedIncomeService>();
 
 builder.Services.AddIdentityApiEndpoints<ApplicationUser>(o => o.User.RequireUniqueEmail = true).AddEntityFrameworkStores<AppDbContext>();
 
